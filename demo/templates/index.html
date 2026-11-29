@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeVisOne-VL-4B</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='pandora-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <h1>WeVisOne-VL-4B</h1>
+    <div class="brand">
+      <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="APLUX">
+      <span class="divider"></span>
+      <img class="mark" src="{{ url_for('static', filename='pandora-mark.svg') }}" alt="">
+      <span class="name">Pandora</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="session-bar">
+      <span class="session-subtitle">Vision-language detection, localization, counting, segmentation, and matting</span>
+      <div class="connection">
+        <span id="indicator" class="dot ready"></span>
+        <span id="connection">Ready</span>
+        <span class="connection-note">On-device NPU</span>
+      </div>
+    </div>
+
+    <nav class="task-bar" aria-label="Task selection" role="tablist">
+      {% for item in tasks %}
+      <button type="button"
+              role="tab"
+              class="task-btn{% if loop.first %} active{% endif %}"
+              data-task="{{ item.id }}"
+              data-label="{{ item.label }}"
+              data-summary="{{ item.summary }}"
+              data-tag="{{ item.tag }}"
+              data-input-label="{{ item.input_label }}"
+              data-input-placeholder="{{ item.input_placeholder }}"
+              data-sample-url="{{ url_for('task_sample', task_id=item.id) }}"
+              data-sample-prompt="{{ item.sample_prompt }}"
+              data-sample-caption="{{ item.sample_caption }}"
+              data-needs-box="{{ 'true' if item.needs_box else 'false' }}"
+              {% if item.sample_box %}data-sample-box="{{ item.sample_box | join(',') }}"{% endif %}
+              aria-selected="{{ 'true' if loop.first else 'false' }}">
+        <span class="task-btn-title">{{ item.label }}</span>
+        <span class="task-btn-desc">{{ item.summary }}</span>
+      </button>
+      {% endfor %}
+    </nav>
+
+    <div class="workspace">
+      <section class="pane" aria-label="Input image and prompt">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>Input</span>
+            <strong id="input-pane-title">{{ tasks[0].label }}</strong>
+          </div>
+          <button id="clear-btn" type="button" class="text-button" disabled>Clear</button>
+        </div>
+        <div class="pane-body">
+          <div class="sample-banner" aria-label="Built-in sample for current task">
+            <img id="sample-thumb" src="{{ url_for('task_sample', task_id=tasks[0].id) }}" alt="{{ tasks[0].label }} sample">
+            <div class="sample-meta">
+              <strong id="sample-caption">{{ tasks[0].sample_caption }}</strong>
+              <span id="sample-preview-prompt">Sample: &ldquo;{{ tasks[0].sample_prompt }}&rdquo;</span>
+            </div>
+            <button id="use-sample-btn" type="button" class="sample-use-btn">Use sample</button>
+          </div>
+
+          <label id="dropzone" class="dropzone" for="image">
+            <input id="image" type="file" accept="image/jpeg,image/png">
+            <span class="dropzone-title">Upload or drop your own image</span>
+            <span class="dropzone-hint">JPEG or PNG · up to 24 MB and 16 MP</span>
+          </label>
+
+          <form id="request" class="controls" novalidate>
+            <input id="task" name="task" type="hidden" value="{{ tasks[0].id }}">
+            <div class="prompt-row">
+              <label id="description-label" class="field-label" for="description">{{ tasks[0].input_label }}</label>
+              <input id="description" name="description" type="text" required maxlength="4096"
+                     placeholder="{{ tasks[0].input_placeholder }}">
+            </div>
+            <fieldset id="box-fields" class="box-fields" hidden disabled>
+              <legend class="sr-only">Box coordinates in pixels</legend>
+              <span class="field-label">Box (px)</span>
+              <div class="coordinates">
+                <label><span>L</span><input type="number" name="left" min="0" step="1" required></label>
+                <label><span>T</span><input type="number" name="top" min="0" step="1" required></label>
+                <label><span>R</span><input type="number" name="right" min="0" step="1" required></label>
+                <label><span>B</span><input type="number" name="bottom" min="0" step="1" required></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="preview-stage">
+            <div id="input-stage-frame" class="stage-frame">
+              <div id="input-placeholder" class="placeholder">
+                <span class="placeholder-icon" aria-hidden="true">IMG</span>
+                <p>No image selected</p>
+                <span>Use the sample above or upload your own image.</span>
+              </div>
+              <div id="input-canvas-wrap" class="canvas-wrap" hidden>
+                <img id="input-preview" alt="Selected source image">
+                <canvas id="box-overlay" class="box-overlay" hidden aria-label="Drag to draw bounding box"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pane-footer">
+          <span id="file-info">No image loaded</span>
+          <span id="box-hint" hidden>Drag on the image to draw a box</span>
+        </div>
+      </section>
+
+      <section class="pane result-pane" aria-label="Inference output">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>Output</span>
+            <strong id="output-title">Inference result</strong>
+          </div>
+          <div class="header-actions">
+            <a id="download" class="download-link" hidden download="mask.png">Download mask</a>
+            <a id="cutout" class="download-link" hidden download="cutout.png">Download cutout</a>
+            <span id="output-tag" class="output-tag">{{ tasks[0].tag }}</span>
+          </div>
+        </div>
+        <div class="pane-body">
+          <div class="preview-stage">
+            <div class="stage-frame">
+              <div id="output-placeholder" class="placeholder">
+                <span class="placeholder-icon" aria-hidden="true">VL</span>
+                <p>Result will appear here</p>
+                <span>Boxes, points, segmentation mask, or alpha matte cutout.</span>
+              </div>
+              <canvas id="preview" hidden aria-label="Image with inference results"></canvas>
+            </div>
+          </div>
+
+          <div id="result-panel" class="result-panel" hidden>
+            <div class="summary-block">
+              <div class="summary-head">
+                <strong id="summary-headline">Summary</strong>
+                <span id="summary-sub" class="summary-sub"></span>
+              </div>
+              <div id="summary-items" class="summary-items"></div>
+            </div>
+            <details id="raw-json-details" class="raw-json">
+              <summary>Raw JSON</summary>
+              <pre id="coordinates"></pre>
+            </details>
+          </div>
+        </div>
+        <div class="pane-footer">
+          <span id="output-info">Waiting for input</span>
+          <span id="output-resolution">—</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="action-row">
+      <div id="status" role="status" aria-live="polite">Choose a task, load the sample or upload an image, then click Run inference.</div>
+      <div class="buttons">
+        <button id="run" type="button" class="button primary" disabled>
+          <span>Run inference</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="progress" class="progress" aria-hidden="true"><span></span></div>
+
+    <div id="metrics" class="metrics" aria-label="On-device model performance">
+      <div><span>VIT</span><strong id="m-vit-ms">—</strong></div>
+      <div><span>LLM TTFT</span><strong id="m-ttft-ms">—</strong></div>
+      <div><span>PREFILL</span><strong id="m-prefill-tps">—</strong></div>
+      <div><span>DECODE</span><strong id="m-decode-tps">—</strong></div>
+      <div><span>TOTAL (MODEL)</span><strong id="m-total-ms">—</strong></div>
+      <div class="metric-note">Pure on-device model execution only (ViT, LLM, and mask decoder).<br>Excludes image decoding, pre/post-processing, and PNG encoding.</div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

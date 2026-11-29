@@ -1,0 +1,303 @@
+WeVisOne-VL-4B Demo and SDK
+
+WeVisOne-VL-4B is based on Tencent's model. The model repository carries
+the upstream license and notices.
+https://huggingface.co/APLUX-Pandora/WeVisOne-VL-4B
+
+The SDK includes Qualcomm Genie in the native library and the following
+Qualcomm QNN runtime libraries:
+
+- libQnnHtp.so
+- libQnnHtpNetRunExtensions.so
+- libQnnHtpV68Stub.so
+- libQnnHtpV73Stub.so
+- libQnnHtpV75Stub.so
+- libQnnHtpV81Stub.so
+- libQnnHtpV68Skel.so
+- libQnnHtpV73Skel.so
+- libQnnHtpV75Skel.so
+- libQnnHtpV81Skel.so
+- libQnnSystem.so
+
+See sdk/lib/qnn248/LICENSE.pdf and sdk/lib/qnn248/NOTICE.txt for the QNN
+runtime license and Qualcomm's third-party notices.
+
+The native library (sdk/lib/libwevisone_vl.so) statically links or compiles
+the following third-party C/C++ components:
+
+- OpenSSL (OpenSSL Project), Apache License 2.0 — see LICENSES/OpenSSL.txt
+- nlohmann/json 3.12.0 (Niels Lohmann), MIT License — see LICENSES/nlohmann-json.txt
+- {fmt} (Victor Zverovich and contributors), MIT License — see LICENSES/fmt.txt
+- FP16 (Marat Dukhan / Facebook Inc. / Google LLC), MIT License — see LICENSES/FP16.txt
+- Oniguruma (bundled via onig_sys), BSD-2-Clause License — see LICENSES/Oniguruma.txt
+
+The native library also statically links Qualcomm Genie's Rust tokenizer
+(tokenizers_capi) and the following 237 Rust crates:
+
+- adler2 2.0.1 (0BSD OR MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- aho-corasick 1.1.5 (Unlicense OR MIT; see LICENSES/MIT.txt)
+- aligned 0.4.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- aligned-vec 0.6.4 (MIT; see LICENSES/MIT.txt)
+- anstream 1.0.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- anstyle 1.0.14 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- anstyle-parse 1.0.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- anstyle-query 1.1.5 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- anyhow 1.0.104 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- arrayvec 0.7.8 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- as-slice 0.2.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- atomic-waker 1.1.2 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- av-scenechange 0.14.1 (MIT; see LICENSES/MIT.txt)
+- av1-grain 0.2.5 (BSD-2-Clause; see LICENSES/BSD-2-Clause.txt)
+- avif-serialize 0.8.9 (BSD-3-Clause; see LICENSES/BSD-3-Clause.txt)
+- base64 0.13.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- base64 0.22.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- base64 0.23.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bit-set 0.5.3 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bit-vec 0.6.3 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bit_field 0.10.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bitflags 2.13.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bitstream-io 4.10.0 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- block-buffer 0.10.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bs58 0.5.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bstr 1.14.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- bytemuck 1.25.2 (Zlib OR Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- byteorder-lite 0.1.0 (Unlicense OR MIT; see LICENSES/MIT.txt)
+- bytes 1.12.2 (MIT; see LICENSES/MIT.txt)
+- cfg-if 1.0.5 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- chacha20 0.10.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- chrono 0.4.45 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- clap 4.6.9 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- clap_builder 4.6.7 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- clap_lex 1.1.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- color_quant 1.1.0 (MIT; see LICENSES/MIT.txt)
+- colorchoice 1.0.5 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- cpufeatures 0.2.17 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- crc32fast 1.5.5 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- crossbeam-deque 0.8.8 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- crossbeam-epoch 0.9.21 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- crossbeam-utils 0.8.23 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- crypto-common 0.1.7 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- deranged 0.5.9 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- derive_builder 0.20.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- digest 0.10.7 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- dyn-clone 1.0.20 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- either 1.19.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- equator 0.4.2 (MIT; see LICENSES/MIT.txt)
+- equivalent 1.0.3 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- esaxx-rs 0.1.10 (Apache-2.0; see LICENSES/Apache-2.0.txt)
+- exr 1.74.3 (BSD-3-Clause; see LICENSES/BSD-3-Clause.txt)
+- fancy-regex 0.13.0 (MIT; see LICENSES/MIT.txt)
+- fax 0.2.7 (MIT; see LICENSES/MIT.txt)
+- fdeflate 0.3.7 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- flate2 1.1.11 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- form_urlencoded 1.2.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-channel 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-core 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-executor 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-io 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-sink 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-task 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- futures-util 0.3.34 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- generic-array 0.14.7 (MIT; see LICENSES/MIT.txt)
+- getrandom 0.2.17 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- getrandom 0.4.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- gif 0.14.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- half 2.7.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- hashbrown 0.12.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- hashbrown 0.17.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- hex 0.4.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- http 1.5.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- http-body 1.1.0 (MIT; see LICENSES/MIT.txt)
+- http-body-util 0.1.5 (MIT; see LICENSES/MIT.txt)
+- httparse 1.10.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- hyper 1.12.0 (MIT; see LICENSES/MIT.txt)
+- hyper-rustls 0.27.10 (Apache-2.0 OR ISC OR MIT; see LICENSES/Apache-2.0.txt)
+- hyper-util 0.1.21 (MIT; see LICENSES/MIT.txt)
+- iana-time-zone 0.1.65 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- icu_collections 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_locale_core 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_normalizer 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_normalizer_data 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_properties 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_properties_data 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- icu_provider 2.4.0 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- idna 1.1.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- idna_adapter 1.2.2 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- image 0.25.10 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- image-webp 0.2.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- imgref 1.12.3 (CC0-1.0 OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- indexmap 1.9.3 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- indexmap 2.14.2 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- ipnet 2.12.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- is_terminal_polyfill 1.70.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- itertools 0.11.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- itertools 0.12.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- itertools 0.14.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- itoa 1.0.19 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- jiff 0.2.46 (Unlicense OR MIT; see LICENSES/MIT.txt)
+- jiff-core 0.1.8 (Unlicense OR MIT; see LICENSES/MIT.txt)
+- lazy_static 1.5.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- lebe 0.5.3 (BSD-3-Clause; see LICENSES/BSD-3-Clause.txt)
+- libc 0.2.191 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- litemap 0.8.3 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- log 0.4.35 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- loop9 0.1.5 (MIT; see LICENSES/MIT.txt)
+- lru-slab 0.1.3 (MIT OR Apache-2.0 OR Zlib; see LICENSES/Apache-2.0.txt)
+- macro_rules_attribute 0.2.3 (Apache-2.0 OR MIT OR Zlib; see LICENSES/Apache-2.0.txt)
+- maybe-rayon 0.1.1 (MIT; see LICENSES/MIT.txt)
+- memchr 2.8.3 (Unlicense OR MIT; see LICENSES/MIT.txt)
+- memmap2 0.9.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- mime 0.3.18 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- mime_guess 2.0.5 (MIT; see LICENSES/MIT.txt)
+- minimal-lexical 0.2.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- miniz_oxide 0.8.9 (MIT OR Zlib OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- miniz_oxide 0.9.1 (MIT OR Zlib OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- mio 1.2.5 (MIT; see LICENSES/MIT.txt)
+- monostate 0.1.14 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- moxcms 0.8.1 (BSD-3-Clause OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- new_debug_unreachable 1.0.6 (MIT; see LICENSES/MIT.txt)
+- no_std_io2 0.9.4 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- nom 7.1.3 (MIT; see LICENSES/MIT.txt)
+- nom 8.0.0 (MIT; see LICENSES/MIT.txt)
+- num-bigint 0.4.8 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- num-conv 0.2.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- num-integer 0.1.47 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- num-rational 0.4.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- num-traits 0.2.19 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- once_cell 1.21.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- onig 6.5.3 (MIT; see LICENSES/MIT.txt)
+- onig_sys 69.9.3 (MIT; see LICENSES/MIT.txt, LICENSES/Oniguruma.txt)
+- openai-harmony 0.0.8 (Apache-2.0; see LICENSES/Apache-2.0.txt)
+- percent-encoding 2.3.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- pin-project-lite 0.2.18 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- png 0.18.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- potential_utf 0.1.6 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- powerfmt 0.2.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- ppv-lite86 0.2.21 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- profiling 1.0.18 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- pxfm 0.1.30 (BSD-3-Clause OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- qoi 0.4.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- quick-error 2.0.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- quinn 0.11.12 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- quinn-proto 0.11.19 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- quinn-udp 0.5.16 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand 0.10.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand 0.8.8 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand_chacha 0.3.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand_core 0.10.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand_core 0.6.4 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rand_pcg 0.10.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rav1e 0.8.1 (BSD-2-Clause; see LICENSES/BSD-2-Clause.txt)
+- ravif 0.13.0 (BSD-3-Clause; see LICENSES/BSD-3-Clause.txt)
+- rayon 1.11.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rayon-cond 0.3.0 (Apache-2.0/MIT; see LICENSES/Apache-2.0.txt)
+- rayon-core 1.13.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- ref-cast 1.0.27 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- regex 1.13.2 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- regex-automata 0.4.19 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- regex-syntax 0.8.12 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- reqwest 0.12.28 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rgb 0.8.53 (MIT; see LICENSES/MIT.txt)
+- ring 0.17.14 (Apache-2.0 AND ISC; see LICENSES/ring.txt)
+- rustc-hash 1.1.0 (Apache-2.0/MIT; see LICENSES/Apache-2.0.txt)
+- rustc-hash 2.1.3 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- rustls 0.23.46 (Apache-2.0 OR ISC OR MIT; see LICENSES/Apache-2.0.txt)
+- rustls-pki-types 1.16.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- rustls-webpki 0.103.17 (ISC; see LICENSES/ISC.txt)
+- ryu 1.0.23 (Apache-2.0 OR BSL-1.0; see LICENSES/Apache-2.0.txt)
+- schemars 0.9.0 (MIT; see LICENSES/MIT.txt)
+- schemars 1.2.3 (MIT; see LICENSES/MIT.txt)
+- serde 1.0.229 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- serde_core 1.0.229 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- serde_json 1.0.146 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- serde_urlencoded 0.7.1 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- serde_with 3.22.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- sha1 0.10.7 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- sha2 0.10.9 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- simd-adler32 0.3.10 (MIT; see LICENSES/MIT.txt)
+- slab 0.4.12 (MIT; see LICENSES/MIT.txt)
+- smallvec 1.16.6 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- socket2 0.6.5 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- spm_precompiled 0.1.4 (Apache-2.0; see LICENSES/Apache-2.0.txt)
+- stable_deref_trait 1.2.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- strsim 0.11.1 (MIT; see LICENSES/MIT.txt)
+- subtle 2.6.1 (BSD-3-Clause; see LICENSES/BSD-3-Clause.txt)
+- sync_wrapper 1.0.2 (Apache-2.0; see LICENSES/Apache-2.0.txt)
+- thiserror 1.0.69 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- thiserror 2.0.21 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- tiff 0.11.3 (MIT; see LICENSES/MIT.txt)
+- time 0.3.55 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- time-core 0.1.9 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- tinystr 0.8.5 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- tinyvec 1.13.3 (Zlib OR Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- tokenizers 0.20.4 (Apache-2.0; see LICENSES/Apache-2.0.txt)
+- tokio 1.54.1 (MIT; see LICENSES/MIT.txt)
+- tokio-rustls 0.26.6 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- tokio-util 0.7.20 (MIT; see LICENSES/MIT.txt)
+- tower 0.5.3 (MIT; see LICENSES/MIT.txt)
+- tower-http 0.6.11 (MIT; see LICENSES/MIT.txt)
+- tower-layer 0.3.3 (MIT; see LICENSES/MIT.txt)
+- tower-service 0.3.3 (MIT; see LICENSES/MIT.txt)
+- tracing 0.1.44 (MIT; see LICENSES/MIT.txt)
+- tracing-core 0.1.36 (MIT; see LICENSES/MIT.txt)
+- try-lock 0.2.5 (MIT; see LICENSES/MIT.txt)
+- typenum 1.20.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- unicase 2.10.0 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- unicode-ident 1.0.27 ((MIT OR Apache-2.0) AND Unicode-3.0; see LICENSES/Apache-2.0.txt, LICENSES/Unicode-3.0.txt)
+- unicode-normalization-alignments 0.1.12 (MIT/Apache-2.0; see LICENSES/Apache-2.0.txt)
+- unicode-segmentation 1.13.3 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- unicode_categories 0.1.1 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- untrusted 0.9.0 (ISC; see LICENSES/ISC.txt)
+- url 2.5.8 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- utf8_iter 1.1.0 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- utf8parse 0.2.2 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- utf_types 1.0.0 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- v_frame 0.3.9 (BSD-2-Clause; see LICENSES/BSD-2-Clause.txt)
+- want 0.3.2 (MIT; see LICENSES/MIT.txt)
+- wasm-bindgen 0.2.130 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- wasm-bindgen-shared 0.2.130 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- webpki-roots 1.0.12 (CDLA-Permissive-2.0; see LICENSES/CDLA-Permissive-2.0.txt)
+- weezl 0.1.12 (MIT OR Apache-2.0; see LICENSES/Apache-2.0.txt)
+- writeable 0.6.4 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- y4m 0.8.0 (MIT; see LICENSES/MIT.txt)
+- yoke 0.8.4 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- zerocopy 0.8.63 (BSD-2-Clause OR Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- zerofrom 0.1.8 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- zeroize 1.9.2 (Apache-2.0 OR MIT; see LICENSES/Apache-2.0.txt)
+- zerotrie 0.2.5 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- zerovec 0.11.9 (Unicode-3.0; see LICENSES/Unicode-3.0.txt)
+- zlib-rs 0.6.8 (Zlib; see LICENSES/Zlib.txt)
+- zune-core 0.5.3 (MIT OR Apache-2.0 OR Zlib; see LICENSES/Apache-2.0.txt)
+- zune-inflate 0.2.54 (MIT OR Apache-2.0 OR Zlib; see LICENSES/Apache-2.0.txt)
+- zune-jpeg 0.5.15 (MIT OR Apache-2.0 OR Zlib; see LICENSES/Apache-2.0.txt)
+
+Sample assets (all dedicated to the public domain under CC0 1.0 Universal — see LICENSES/CC0-1.0.txt):
+
+- examples/assets/sample.png: derived from "Fruits in bowl oranges lime apples (1).jpg"
+  by Gerardolagunes, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Fruits_in_bowl_oranges_lime_apples_(1).jpg).
+- demo/static/samples/detect.jpg: derived from "Row of Apples (Unsplash).jpg"
+  by Holly Mindrup, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Row_of_Apples_(Unsplash).jpg).
+- demo/static/samples/locate.jpg: derived from "Coffee-desk-laptop-notebook (24244320481).jpg"
+  by www.Pixel.la Free Stock Photos, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Coffee-desk-laptop-notebook_(24244320481).jpg).
+- demo/static/samples/count_points.jpg: derived from "Egg-3506222 1920.jpg"
+  by congerdesign, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Egg-3506222_1920.jpg).
+- demo/static/samples/locate_point.jpg: derived from "Japanese spicy miso ramen with teppanyaki beef on cast iron skillet.jpg"
+  by Wiki.cullin, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Japanese_spicy_miso_ramen_with_teppanyaki_beef_on_cast_iron_skillet.jpg).
+- demo/static/samples/segment.jpg: derived from "Boxer dog posing on the grass.jpg"
+  by Joselodos, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Boxer_dog_posing_on_the_grass.jpg).
+- demo/static/samples/matte.jpg: derived from "Domestic shorthair cat portrait in grass.jpg"
+  by Marko Milivojevic (Pixnio), Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Domestic_shorthair_cat_portrait_in_grass.jpg).
+- demo/static/samples/matte_box.jpg: derived from "Two French bulldogs swimming in life jackets.jpg"
+  by W.carter, Wikimedia Commons
+  (https://commons.wikimedia.org/wiki/File:Two_French_bulldogs_swimming_in_life_jackets.jpg).
+
+The bundled pandora-runtime wheel contains its license and notices.
+Flask, huggingface_hub and Pillow are installed separately by pip.

@@ -1,0 +1,3 @@
+graft lib
+graft include
+include wheels/pandora_runtime-*.whl
