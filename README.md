@@ -9,7 +9,11 @@ The SDK runs image-conditioned generation, localization, counting, segmentation 
 
 Based on [WeVisOne-VL-4B](https://huggingface.co/tencent/WeVisOne-VL-4B).
 
-**Demo recording:** reserved for a post-release recording.
+**Demo recording**
+
+https://github.com/user-attachments/assets/d5dd5918-85d9-4b6f-8cae-ddad5acac041
+
+On-device walkthrough on QCS8550 (40 seconds). Runs all eight built-in vision-language tasks in sequence: object detection, referring localization, box/point counting, point localization, segmentation, free matting, and box-guided matting.
 
 ## 1. Install
 
