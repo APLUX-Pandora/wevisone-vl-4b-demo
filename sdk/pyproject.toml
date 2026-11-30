@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pandora-wevisone-vl-4b"
-version = "1.0.0"
+version = "1.0.1"
 requires-python = ">=3.10"
 description = "WeVisOne-VL-4B SDK for Linux AArch64"
 dependencies = ["Pillow>=10,<13", "pandora-runtime>=1.0.2,<2"]

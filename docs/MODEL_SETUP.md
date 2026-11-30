@@ -39,8 +39,8 @@ models/
   tokenizer.json
   embedding.bin
   common/fourier.onnx
+  prefix/kv-cache.primary.qnn-htp
   targets/qcs8550_qnn248/
-    kv-cache.primary.qnn-htp
     vision.bin.aidem
     mask_decoder.bin.aidem
     decoder_1_of_2.bin.aidem
@@ -49,7 +49,7 @@ models/
 
 The SDK reads `models.json`, checks that the shared resources and one complete target are present, and reports what is missing. `hf download` verifies each large file's checksum.
 
-A local package has a `models.json` index, a tokenizer, an embedding table and a matching target's ordered language shards, prefix state and vision context. A mask-capable target also has a mask decoder context. Mask-capable packages include one shared CPU Fourier ONNX file, declared in the top-level `box_fourier_fp32_cpu` entry. The index pairs the vision and decoder graph names for each image canvas. The SDK picks one canvas from the original image's aspect ratio and uses its paired graphs. The index declares each file size and the prefix token IDs. Language shards, vision contexts and mask decoder contexts use AIDEM.
+A local package has a `models.json` index, a tokenizer, an embedding table, a shared prefix state and a matching target's ordered language shards and vision context. A mask-capable target also has a mask decoder context. Mask-capable packages include one shared CPU Fourier ONNX file, declared in the top-level `box_fourier_fp32_cpu` entry. The index pairs the vision and decoder graph names for each image canvas. The SDK picks one canvas from the original image's aspect ratio and uses its paired graphs. The index declares each file size and the prefix token IDs. Language shards, vision contexts and mask decoder contexts use AIDEM.
 
 ## Troubleshooting
 

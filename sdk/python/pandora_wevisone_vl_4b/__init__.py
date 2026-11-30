@@ -20,7 +20,7 @@ from ._model import (
 )
 from ._runtime import CpuOptions, QnnOptions, Runtime, RuntimeNativeError
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "BackendError", "BusyError", "ClosedError", "CpuOptions", "DynamicCache", "GenerationError",
